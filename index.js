@@ -1,17 +1,17 @@
 require('dotenv').config();
-const { Client } = require('pg');
+const { Client, neonConfig } = require('@neondatabase/serverless');
+const ws = require('ws');
+
+neonConfig.webSocketConstructor = ws;
 
 async function testConnection() {
   try {
     const client = new Client({
-      connectionString: process.env.ConexaoBD,
-      ssl: {
-        rejectUnauthorized: false
-      }
+      connectionString: process.env.DATABASE_URL
     });
 
     await client.connect();
-    console.log('\n----------  Conexão bem-sucedida! ----------');
+    console.log('Conexão bem-sucedida!');
     await client.end();
   } catch (error) {
     console.error(error);
