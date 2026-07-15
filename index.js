@@ -1,21 +1,15 @@
 require('dotenv').config();
-const { Client, neonConfig } = require('@neondatabase/serverless');
-const ws = require('ws');
+const express = require('express');
+const usuarioRoutes = require('./src/routes/usuarioRoutes');
 
-neonConfig.webSocketConstructor = ws;
+const app = express();
 
-async function testConnection() {
-  try {
-    const client = new Client({
-      connectionString: process.env.DATABASE_URL
-    });
+app.use(express.json());
 
-    await client.connect();
-    console.log('Conexão bem-sucedida!');
-    await client.end();
-  } catch (error) {
-    console.error(error);
-  }
-}
+app.use('/usuarios', usuarioRoutes);
 
-testConnection();
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+});
